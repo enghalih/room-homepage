@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Room Homepage</title>
+
+    <link rel="stylesheet" href="./public/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="./public/script.js" defer></script>
+  </head>
+  <body>
+    <!-- <a href="#main-content" class="skip-link">Skip to main content</a> -->
+
+    <header class="header">
+      <nav class="nav" aria-label="Primary Navigation">
+        <button
+          type="button"
+          class="nav__toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-list"
+        >
+          <img src="./images/icon-hamburger.svg" alt="" aria-hidden="true" />
+          <span class="sr-only">Menu</span>
+        </button>
+
+        <a href="/" class="nav__logo">
+          <img src="./images/logo.svg" alt="Room Homepage" />
+        </a>
+
+        <ul class="nav__list" id="nav-list">
+          <li class="nav__item"><a href="#" class="nav__link">home</a></li>
+          <li class="nav__item"><a href="#" class="nav__link">shop</a></li>
+          <li class="nav__item"><a href="#" class="nav__link">about</a></li>
+          <li class="nav__item"><a href="#" class="nav__link">contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-label="Featured Furniture">
+        <div class="hero__slider">
+          <article class="hero__slide" id="hero-slide">
+            <div class="hero__image-container">
+              <div class="hero__picture">
+                <img
+                  src="./images/mobile-image-hero-1.jpg"
+                  alt="White chairs and a wooden table with a bonsai tree"
+                  class="hero__img"
+                />
+              </div>
+
+              <div class="hero__controls">
+                <button
+                  class="hero__btn hero__btn--prev"
+                  aria-label="Previous slide"
+                  id="prev-button"
+                >
+                  <img
+                    src="./images/icon-angle-left.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                </button>
+                <button
+                  class="hero__btn hero__btn--next"
+                  aria-label="Next slide"
+                  id="next-button"
+                >
+                  <img
+                    src="./images/icon-angle-right.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <div class="hero__content">
+              <h1 class="hero__title">Discover innovative ways to decorate</h1>
+              <p class="hero__description">
+                We provide unmatched quality, comfort, and style for property
+                owners across the country. Our experts combine form and function
+                in bringing your vision to life. Create a room in your own style
+                with our collection and make your property a reflection of you
+                and what you love.
+              </p>
+              <a href="#" class="hero__cta">
+                Shop now
+                <img src="./images/icon-arrow.svg" alt="" aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="about__image-container">
+          <img
+            src="./images/image-about-dark.jpg"
+            alt="Dark interior with modern chairs"
+            class="about__img-dark"
+          />
+        </div>
+
+        <div class="about__content">
+          <h2 id="about-title" class="about__title">About our furniture</h2>
+          <p class="about__description">
+            Our multifunctional collection blends design and function to suit
+            your individual taste. Make each room unique, or pick a cohesive
+            theme that best express your interests and what inspires you. Find
+            the furniture pieces you need, from traditional to contemporary
+            styles or anything in between. Product specialists are available to
+            help you create your dream space.
+          </p>
+        </div>
+
+        <div class="about__image-container">
+          <img
+            src="./images/image-about-light.jpg"
+            alt="Bright minimalist room with a white chair"
+            class="about__img-light"
+          />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

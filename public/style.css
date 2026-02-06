@@ -1,0 +1,402 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  font-family: "League Spartan", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.05rem;
+}
+
+.nav {
+  display: flex;
+  position: absolute;
+  z-index: 100;
+  padding-inline: clamp(2.4rem, 0.946rem + 4.545vw, 6.4rem);
+  width: 100%;
+  top: 4.8rem;
+  align-items: center;
+}
+@media screen and (min-width: 90rem) {
+  .nav {
+    gap: 5.6rem;
+  }
+}
+.nav__toggle {
+  border: none;
+  background-color: transparent;
+}
+@media screen and (min-width: 90rem) {
+  .nav__toggle {
+    display: none;
+  }
+}
+.nav__logo {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+@media screen and (min-width: 90rem) {
+  .nav__logo {
+    position: static;
+    transform: none;
+  }
+}
+.nav__list {
+  display: none;
+}
+@media screen and (min-width: 90rem) {
+  .nav__list {
+    display: flex;
+    list-style: none;
+    justify-content: end;
+    gap: 3.2rem;
+    padding: 0;
+  }
+}
+.nav__link {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "League Spartan", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07rem;
+  position: relative;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  bottom: -0.5rem;
+  left: 10%; /* Karena lebarnya 80%, sisanya 20% (10% kiri, 10% kanan) */
+  width: 80%;
+  height: 2px;
+  background-color: #000000;
+  /* Gunakan scaleX bukan width */
+  transform: scaleX(0);
+  transition: transform 300ms ease;
+  transform-origin: center; /* Animasi tumbuh dari tengah */
+}
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+.nav {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-out;
+}
+.nav:has(.nav__toggle[aria-expanded=true]) {
+  position: fixed;
+  background-color: #ffffff;
+  padding: 4.8rem clamp(1rem, -0.901rem + 5.07vw, 6.4rem);
+  inset-inline: 0;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  justify-content: space-between;
+  transform: translateY(0);
+}
+.nav:has(.nav__toggle[aria-expanded=true]) .nav__list {
+  display: flex;
+  list-style: none;
+  justify-content: end;
+  gap: 3.2rem;
+  padding: 0;
+}
+.nav:has(.nav__toggle[aria-expanded=true]) .nav__link {
+  color: #000000;
+}
+.nav:has(.nav__toggle[aria-expanded=true]) .nav__logo {
+  display: none;
+}
+.nav:has(.nav__toggle[aria-expanded=true]) .nav__toggle {
+  position: relative;
+}
+.nav:has(.nav__toggle[aria-expanded=true]) .nav__toggle::after {
+  content: url("../images/icon-close.svg");
+  position: absolute;
+  inset: 0;
+}
+
+@media screen and (min-width: 90rem) {
+  .hero__slide {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+}
+.hero__image-container {
+  position: relative;
+  display: grid;
+}
+.hero__img {
+  width: 100%;
+  object-fit: cover;
+}
+@media screen and (min-width: 48rem) {
+  .hero__img {
+    height: 90vh;
+    object-fit: cover;
+  }
+}
+@media screen and (min-width: 90rem) {
+  .hero__img {
+    height: 65rem;
+  }
+}
+.hero__title {
+  font-family: "League Spartan", sans-serif;
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.2rem;
+}
+@media screen and (min-width: 48rem) {
+  .hero__title {
+    font-family: "League Spartan", sans-serif;
+    font-size: 4.8rem;
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.2rem;
+  }
+}
+.hero__description {
+  font-family: "League Spartan", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.05rem;
+  color: #a0a0a0;
+}
+.hero__cta {
+  font-family: "League Spartan", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1.25rem;
+  color: #000000;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.6rem;
+  text-transform: uppercase;
+}
+@media screen and (min-width: 48rem) {
+  .hero__cta {
+    justify-content: start;
+    gap: 2.4rem;
+  }
+}
+@media screen and (min-width: 90rem) {
+  .hero__cta {
+    gap: 3.2rem;
+  }
+}
+.hero__cta {
+  transition: color 0.3s ease-out;
+}
+.hero__cta:hover {
+  color: #a0a0a0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__cta {
+    transition: none;
+  }
+}
+.hero__controls {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+}
+@media screen and (min-width: 90rem) {
+  .hero__controls {
+    transform: translateX(100%);
+  }
+}
+.hero__btn {
+  background-color: #000000;
+  border: none;
+  padding: 2rem 2.4rem;
+}
+@media screen and (min-width: 48rem) {
+  .hero__btn {
+    padding: 2.8rem 3.4rem;
+  }
+}
+.hero__btn {
+  transition: background-color 0.3s ease-out;
+}
+.hero__btn:hover {
+  background-color: #444444;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__btn {
+    transition: none;
+  }
+}
+.hero__content {
+  padding: 14rem clamp(2.4rem, -0.914rem + 10.357vw, 14rem);
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 90rem) {
+  .about {
+    display: grid;
+    grid-template-columns: 3fr 4fr 3fr;
+  }
+}
+.about__content {
+  padding: 4.8rem clamp(2.4rem, -0.914rem + 10.357vw, 14rem);
+  display: grid;
+  gap: 1.6rem;
+}
+@media screen and (min-width: 48rem) {
+  .about__content {
+    padding: 6.4rem clamp(2.4rem, -0.914rem + 10.357vw, 14rem);
+    display: grid;
+    gap: 1.6rem;
+  }
+}
+@media screen and (min-width: 90rem) {
+  .about__content {
+    padding: 6rem 4.8rem;
+  }
+}
+.about__img-dark {
+  width: 100%;
+}
+@media screen and (min-width: 48rem) {
+  .about__img-dark {
+    max-height: 30rem;
+    object-fit: cover;
+  }
+}
+@media screen and (min-width: 90rem) {
+  .about__img-dark {
+    max-height: none;
+    height: 100%;
+  }
+}
+.about__img-light {
+  width: 100%;
+}
+@media screen and (min-width: 48rem) {
+  .about__img-light {
+    max-height: 24.3rem;
+    object-fit: cover;
+  }
+}
+@media screen and (min-width: 90rem) {
+  .about__img-light {
+    height: 100%;
+    max-height: none;
+  }
+}
+.about__title {
+  font-size: 1.4rem;
+  letter-spacing: 0.583rem;
+  line-height: 2.2rem;
+  font-family: "League Spartan";
+  text-transform: uppercase;
+}
+@media screen and (min-width: 48rem) {
+  .about__title {
+    font-family: "League Spartan", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.7rem;
+  }
+}
+.about__description {
+  color: #a0a0a0;
+  font-family: "League Spartan", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.05rem;
+}
+
+/*# sourceMappingURL=style.css.map */
