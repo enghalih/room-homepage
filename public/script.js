@@ -31,21 +31,33 @@ const slides = [
 
 let currentSlide = 0;
 
-nextButton?.addEventListener("click", () => {
+nextButton?.addEventListener("click", next);
+prevButton?.addEventListener("click", prev);
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowRight") {
+    next()
+  }
+  if (event.key === "ArrowLeft") {
+    prev()
+  }
+});
+
+function next() {
   currentSlide += 1;
   if (currentSlide >= slides.length) {
     currentSlide = 0;
   }
   updateSlide(currentSlide);
-});
+}
 
-prevButton?.addEventListener("click", () => {
+function prev() {
   currentSlide -= 1;
   if (currentSlide < 0) {
     currentSlide = slides.length - 1;
   }
   updateSlide(currentSlide);
-});
+}
 
 navToggle?.addEventListener("click", (e) => {
   navToggle.setAttribute(

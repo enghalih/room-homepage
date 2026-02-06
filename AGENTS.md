@@ -235,7 +235,7 @@ Which of those three questions would you like to work through first?"
 ## Styling Standards
 - **Unit System**: Use `rem` for all spacing and typography.
 - **Base Size**: 1rem = 10px (html { font-size: 62.5%; }).
-- **SCSS Variables**: Always prioritize using variables from `_variables.scss`.
+- **SCSS Variables**: Always prioritize using variables from `_base.scss`.
 - **Naming Convention**: 
     - Spacing: `$spacing-X` (e.g., $spacing-200 for 16px/1.6rem).
     - Colors: `$color-[name]-[shade]`.
